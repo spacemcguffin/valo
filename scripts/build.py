@@ -37,11 +37,11 @@ for p in posts:
         used.add(candidate)
     p['url'] = '/' + '/'.join(quote(s, safe='') for s in urls[p['id']].split('/')) + '/'
 
-def adjacent(p, direction):
+def adjacent(p, direction, kind="entry"):
     if not p:
         return ''
     older = direction == 'prev'
-    label = 'Previous entry' if older else 'Next entry'
+    label = ('Previous ' if older else 'Next ') + kind
     path = 'm15 18-6-6 6-6' if older else 'm9 18 6-6-6-6'
     icon = f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg>'
     text = f'<span><small>{label}</small><strong>{escape(p["title"])}</strong></span>'
@@ -103,7 +103,11 @@ for i,m in enumerate(months):
     days=defaultdict(list)
     for p in groups[m]: days[p['date']].append(p)
     body=''.join(f'<section id="day-{d[-2:]}"><h2>{Date.fromisoformat(d).strftime("%d %B").lstrip("0")}</h2>'+''.join(f'<div class="archive-row"><time>{escape(p["time"])}</time>{link(p["url"],p["title"])}</div>' for p in ps)+'</section>' for d,ps in days.items())
-    body+='<nav class="archive-nav">'+(link(monthurl(months[i+1]),'← '+monthname(months[i+1])) if i+1<len(months) else '')+link('/archive/','All months')+(link(monthurl(months[i-1]),monthname(months[i-1])+' →') if i else '')+'</nav>'
+    previous = adjacent(dict(url=monthurl(months[i+1]), title=monthname(months[i+1])) if i+1<len(months) else None, 'prev', 'month')
+    following = adjacent(dict(url=monthurl(months[i-1]), title=monthname(months[i-1])) if i else None, 'next', 'month')
+    if previous or following:
+        body += '<nav class="neighbors archive-neighbors" aria-label="Adjacent months">'+previous+following+'</nav>'
+    body += '<p class="archive-all">'+link('/archive/','All months')+'</p>'
     page(monthurl(m),monthname(m),body)
 for path in set(old)-set(new): (root/path).unlink(missing_ok=True)
 listing_manifest.write_text(json.dumps(new))
