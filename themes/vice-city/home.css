@@ -268,3 +268,7 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
 /* Sidebar navigation chevrons */
 .nav .channel .sidebar-chevron{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;opacity:.75}
 .nav .channel[href="/archive/"] .sidebar-chevron{margin-left:auto}
+
+/* Date filters appear only when useful. */
+.feed-tools select[hidden]{display:none!important}
+.feed-tools #year-filter,.feed-tools #month-filter{max-width:100%}
