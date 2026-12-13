@@ -47,10 +47,14 @@ def adjacent(p, direction, kind="entry"):
     text = f'<span><small>{label}</small><strong>{escape(p["title"])}</strong></span>'
     return f'<a class="neighbor {direction}" rel="{direction}" href="{escape(p["url"])}">' + (icon + text if older else text + icon) + '</a>'
 
+def display_time(value):
+    return datetime.strptime(value, '%H:%M').strftime('%I:%M%p').lstrip('0').lower() if value else ''
+
 template = (root / 'templates/entry.html').read_text(encoding='utf-8')
 articles = []
 for i, p in enumerate(posts):
-    stamp = Date.fromisoformat(p['date']).strftime('%d %B %Y').lstrip('0')
+    day = Date.fromisoformat(p['date'])
+    stamp = day.strftime('%a. ') + day.strftime('%d %B %Y').lstrip('0')
     if p['time']:
         stamp += ' · ' + datetime.strptime(p['time'], '%H:%M').strftime('%I:%M%p').lstrip('0').lower()
     desc = ' '.join(bleach.clean(p['body'], tags=[], strip=True).split())[:180]
@@ -102,7 +106,7 @@ for i,m in enumerate(months):
     dump(data/(m.replace('-','/')+'.json'),[metadata(p) for p in groups[m]])
     days=defaultdict(list)
     for p in groups[m]: days[p['date']].append(p)
-    body=''.join(f'<section id="day-{d[-2:]}"><h2>{Date.fromisoformat(d).strftime("%d %B").lstrip("0")}</h2>'+''.join(f'<div class="archive-row"><time>{escape(p["time"])}</time>{link(p["url"],p["title"])}</div>' for p in ps)+'</section>' for d,ps in days.items())
+    body=''.join(f'<section id="day-{d[-2:]}"><h2>{Date.fromisoformat(d).strftime("%d %B").lstrip("0")}</h2>'+''.join(f'<div class="archive-row"><time>{escape(display_time(p["time"]))}</time>{link(p["url"],p["title"])}</div>' for p in ps)+'</section>' for d,ps in days.items())
     previous = adjacent(dict(url=monthurl(months[i+1]), title=monthname(months[i+1])) if i+1<len(months) else None, 'prev', 'month')
     following = adjacent(dict(url=monthurl(months[i-1]), title=monthname(months[i-1])) if i else None, 'next', 'month')
     if previous or following:
