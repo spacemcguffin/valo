@@ -26,8 +26,8 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
 .archive-content h1{font:600 36px Fraunces,serif;color:var(--accent)}.archive-content h2{font:500 22px Fraunces,serif;margin-top:24px}.archive-row{display:flex;gap:18px;padding:8px 0;border-bottom:1px solid var(--line)}.archive-row time{color:var(--muted);min-width:48px}.month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}.month-grid a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none}.month-grid small{display:block;color:var(--muted)}.archive-content details{padding:14px 0;border-bottom:1px solid var(--line)}.archive-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0;flex-wrap:wrap}
 
 /* Monthly archive links and adjacent-month cards */
-.archive-row a{min-width:0;text-decoration:none;overflow-wrap:anywhere;align-self:flex-start;transform-origin:left center;transition:transform .22s ease}
-.archive-row a:hover,.archive-row a:focus-visible,.archive-row a:active{transform:skewX(-10deg)}
+.archive-row a{min-width:0;text-decoration:none;overflow-wrap:anywhere;align-self:flex-start;font-weight:400;transition:font-weight .22s ease}
+.archive-row a:hover,.archive-row a:focus-visible,.archive-row a:active{font-weight:700}
 .archive-neighbors{margin-top:32px}
 .archive-all{text-align:center;margin:18px 0 0;font-size:13px}
 .archive-all a{text-decoration:none;color:var(--muted)}
