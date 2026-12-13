@@ -295,3 +295,10 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
 #archive .archive-year-view{position:absolute;right:8px;top:5px;display:inline-flex;align-items:center;justify-content:center;min-height:24px;padding:2px 7px;border:1px solid var(--line);border-radius:5px;color:var(--accent);font-size:11px;text-decoration:none;line-height:1.2}
 #archive .archive-year-view:hover{background:var(--surface-2);border-color:var(--accent)}
 .post img.avatar{border-radius:0;object-fit:cover}
+
+/* Sidebar calendar and recent entry metadata */
+.nav > .section{color:var(--gold)}
+#recent .channel{gap:5px;align-items:baseline}
+#recent .sidebar-chevron{align-self:center}
+#recent .recent-title{min-width:0;overflow-wrap:anywhere;flex:1}
+#recent .recent-date{flex:none;white-space:nowrap;font-size:9px;font-weight:400;color:var(--muted);opacity:.85;font-variant-numeric:tabular-nums}
