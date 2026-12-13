@@ -272,3 +272,18 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
 /* Date filters appear only when useful. */
 .feed-tools select[hidden]{display:none!important}
 .feed-tools #year-filter,.feed-tools #month-filter{max-width:100%}
+
+/* Expandable sidebar archive */
+#archive .archive-year-heading{display:flex;align-items:center;gap:8px;padding:6px 8px;min-height:32px;border-radius:5px;color:var(--text);font-size:14px;font-weight:650;cursor:pointer;list-style:none}
+#archive .archive-year-heading::-webkit-details-marker{display:none}
+#archive .archive-year-heading:hover{background:var(--surface-2)}
+#archive .sidebar-chevron{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--accent)}
+#archive .archive-year-heading .sidebar-chevron{transition:transform .2s ease}
+#archive details[open] .archive-year-heading .sidebar-chevron{transform:rotate(90deg)}
+#archive .archive-count{margin-left:auto;color:var(--muted);font-size:11px;font-weight:400;white-space:nowrap;font-variant-numeric:tabular-nums}
+#archive .archive-months{margin-left:14px;padding-left:5px;border-left:1px solid var(--line)}
+#archive .archive-month{font-size:13px;min-height:30px}
+#archive .archive-empty{display:block;padding:6px 8px;color:var(--muted);font-size:12px}
+#archive summary:focus-visible,#archive a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){#archive .sidebar-chevron{transition:none}}
+@supports (interpolate-size:allow-keywords){@media(prefers-reduced-motion:no-preference){#archive details{interpolate-size:allow-keywords}#archive details::details-content{block-size:0;overflow:clip;transition:block-size .22s ease,content-visibility .22s allow-discrete}#archive details[open]::details-content{block-size:auto}}}
