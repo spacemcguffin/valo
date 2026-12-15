@@ -1,5 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0"><channel><title>valo.lc</title><link>https://valo.lc/</link><description>Personal diary</description><item><title>testing another image</title><link>https://valo.lc/archive/2026/12/testing-another-image/</link><guid>https://valo.lc/archive/2026/12/testing-another-image/</guid><description>&lt;p&gt;&lt;img src="/images/2026/12/e0d7c2c6-31be-4105-8be9-6756a9e2aae9.webp" alt="eh"&gt;&lt;/p&gt;
+<rss version="2.0"><channel><title>valo.lc</title><link>https://valo.lc/</link><description>Personal diary</description><item><title>images</title><link>https://valo.lc/archive/2026/12/images/</link><guid>https://valo.lc/archive/2026/12/images/</guid><description>&lt;p&gt;This is a test.&lt;/p&gt;
+&lt;img src="/images/2026/12/487c535e-ac04-43b0-b534-39528c2768f2.webp" alt="download" data-width="50" data-align="center"&gt;
+
+&lt;p&gt;Another test.&lt;img src="/images/2026/12/065388b7-2bae-4cfc-9bf5-091a373a68af.webp" alt="IMG-20231004-WA0014" data-width="50" data-align="wrap-right"&gt;&lt;/p&gt;
+</description></item><item><title>testing another image</title><link>https://valo.lc/archive/2026/12/testing-another-image/</link><guid>https://valo.lc/archive/2026/12/testing-another-image/</guid><description>&lt;p&gt;&lt;img src="/images/2026/12/e0d7c2c6-31be-4105-8be9-6756a9e2aae9.webp" alt="eh"&gt;&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;&amp;quot;What the heck was that?&amp;quot;&lt;/p&gt;
 &lt;/blockquote&gt;
