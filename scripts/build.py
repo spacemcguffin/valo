@@ -104,24 +104,35 @@ layout=(root/'templates/archive.html').read_text()
 listing_manifest=root/'archive-pages.json'
 old=json.loads(listing_manifest.read_text()) if listing_manifest.exists() else []
 new=[]
-def page(url,title,body):
-    path=url.strip('/')+'/index.html'; new.append(path); target=root/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(layout.replace('@@TITLE@@',escape(title)).replace('@@BODY@@',body),encoding='utf-8')
+def page(url,title,body,heading=None):
+    path=url.strip('/')+'/index.html'; new.append(path); target=root/path;target.parent.mkdir(parents=True,exist_ok=True);target.write_text(layout.replace('@@TITLE@@',escape(title)).replace('@@HEADING@@',heading if heading is not None else f'<h1>{escape(title)}</h1>').replace('@@BODY@@',body),encoding='utf-8')
 def link(url,title): return f'<a href="{escape(url)}">{escape(title)}</a>'
-def tiles(ms): return '<div class="month-grid">'+''.join(f'<a href="{monthurl(m)}">{monthname(m)}<small>{len(groups[m])} entries</small></a>' for m in ms)+'</div>'
+def tiles(ms):
+    return '<div class="month-grid">'+''.join(f'<a href="{monthurl(m)}"><span>{datetime.strptime(m,"%Y-%m").strftime("%B")}</span><small>{len(groups[m])} {"entry" if len(groups[m])==1 else "entries"}</small></a>' for m in sorted(ms))+'</div>'
 years=sorted({m[:4] for m in months},reverse=True)
-page('/archive/','The archive',''.join(f'<details {"open" if i==0 else ""}><summary>{link("/archive/"+y+"/",y)} · {sum(len(groups[m]) for m in months if m.startswith(y))} entries</summary>{tiles([m for m in months if m.startswith(y)])}</details>' for i,y in enumerate(years)) or '<p>No entries yet.</p>')
-for y in years: page('/archive/'+y+'/ ',y,tiles([m for m in months if m.startswith(y)])) if False else page('/archive/'+y+'/',y,tiles([m for m in months if m.startswith(y)]))
+def year_section(y):
+    ms=[m for m in months if m.startswith(y)]
+    count=sum(len(groups[m]) for m in ms)
+    return f'<section class="archive-year"><header><h2>{link("/archive/"+y+"/",y)}</h2><span>{count} {"entry" if count==1 else "entries"}</span></header>{tiles(ms)}</section>'
+page('/archive/','Complete Archive',''.join(year_section(y) for y in years) or '<p>No entries yet.</p>')
+for y in years: page('/archive/'+y+'/',y,tiles([m for m in months if m.startswith(y)]))
+def month_arrow(m,direction):
+    if not m: return '<span class="month-arrow-placeholder" aria-hidden="true"></span>'
+    path='m15 18-6-6 6-6' if direction=='prev' else 'm9 18 6-6-6-6'
+    label=('Previous' if direction=='prev' else 'Next')+' month: '+monthname(m)
+    return f'<a class="month-arrow" rel="{direction}" href="{monthurl(m)}" aria-label="{escape(label)}" title="{escape(label)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{path}"/></svg></a>'
 for i,m in enumerate(months):
     dump(data/(m.replace('-','/')+'.json'),[metadata(p) for p in groups[m]])
     days=defaultdict(list)
-    for p in groups[m]: days[p['date']].append(p)
+    for p in reversed(groups[m]): days[p['date']].append(p)
     body=''.join(f'<section id="day-{d[-2:]}"><h2>{Date.fromisoformat(d).strftime("%d %B").lstrip("0")}</h2>'+''.join(f'<div class="archive-row"><time>{escape(display_time(p["time"]))}</time>{link(p["url"],p["title"])}</div>' for p in ps)+'</section>' for d,ps in days.items())
     previous = adjacent(dict(url=monthurl(months[i+1]), title=monthname(months[i+1])) if i+1<len(months) else None, 'prev', 'month')
     following = adjacent(dict(url=monthurl(months[i-1]), title=monthname(months[i-1])) if i else None, 'next', 'month')
     if previous or following:
         body += '<nav class="neighbors archive-neighbors" aria-label="Adjacent months">'+previous+following+'</nav>'
     body += '<p class="archive-all">'+link('/archive/','All months')+'</p>'
-    page(monthurl(m),monthname(m),body)
+    heading='<div class="month-heading">'+month_arrow(months[i+1] if i+1<len(months) else None,"prev")+f'<h1>{escape(monthname(m))}</h1>'+month_arrow(months[i-1] if i else None,"next")+'</div>'
+    page(monthurl(m),monthname(m),body,heading)
 for path in set(old)-set(new): (root/path).unlink(missing_ok=True)
 listing_manifest.write_text(json.dumps(new))
 rss=Element('rss',version='2.0'); channel=SubElement(rss,'channel')
