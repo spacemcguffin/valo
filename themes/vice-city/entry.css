@@ -23,7 +23,7 @@ html[data-theme=dark]{color-scheme:dark;--page:#19151f;--surface:#251c2b;--surfa
 html[data-theme=dark] #theme .sun{opacity:0;transform:rotate(90deg) scale(.35)}
 html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
 @media(prefers-reduced-motion:reduce){#theme svg{transition:none}}
-.archive-content h1{font:600 36px Fraunces,serif;color:var(--accent);font-variation-settings: "SOFT" 100, "WONK" 0;} .archive-content h2{font:500 22px Fraunces,serif;margin-top:24px;font-variation-settings: "SOFT" 100, "WONK" 0;} .archive-row{display:flex;gap:18px;padding:8px 0;border-bottom:1px solid var(--line)}.archive-row time{color:var(--muted);min-width:48px}.month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}.month-grid a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none}.month-grid small{display:block;color:var(--muted)}.archive-content details{padding:14px 0;border-bottom:1px solid var(--line)}.archive-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0;flex-wrap:wrap}
+.archive-content h1{font:600 36px Fraunces,serif;color:var(--accent);font-variation-settings: "SOFT" 100, "WONK" 0;} .archive-content h2{font:500 22px Fraunces,serif;margin-top:24px;font-variation-settings: "SOFT" 100, "WONK" 0;} .archive-row{display:flex;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}.archive-row time{color:var(--muted);min-width:48px}.month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}.month-grid a{padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none}.month-grid small{display:block;color:var(--muted)}.archive-content details{padding:14px 0;border-bottom:1px solid var(--line)}.archive-nav{display:flex;justify-content:space-between;gap:12px;margin:30px 0;flex-wrap:wrap}
 
 /* Monthly archive links and adjacent-month cards */
 .archive-row a{min-width:0;text-decoration:none;overflow-wrap:anywhere;align-self:flex-start;transition:color .22s ease}
@@ -40,7 +40,7 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
   background:var(--title-gradient);background-clip:text;-webkit-background-clip:text;color:transparent;
   padding-bottom:3px;font-variation-settings: "SOFT" 100, "WONK" 0;} 
 html[data-theme=dark] .archive-content:has(.archive-row) > h1{--title-gradient:linear-gradient(110deg,#f4ad8b,#f49aa9 55%,#efa2c6)}
-.archive-content section:has(.archive-row) > h2{font:600 17px/1.4 Inter,system-ui,sans-serif}
+.archive-content section:has(.archive-row) > h2{font:600 15px/1.35 Inter,system-ui,sans-serif;margin:16px 0 4px}
 .neighbors.archive-neighbors{border-top:0;padding-top:0}
 
 /* Individual entry refinements */
@@ -99,7 +99,7 @@ html[data-theme=dark] .archive-content:has(.archive-row) > h1{--title-gradient:l
 .archive-content .month-grid a:hover{background:var(--surface-2);border-color:var(--accent);color:var(--gold)}
 .archive-content .month-grid a span{font-weight:550;font-size:14px}
 .archive-content .month-grid small{font-size:12px}
-.month-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:12px;margin:30px auto 28px;max-width:460px}
+.month-heading{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:center;gap:12px;margin:20px auto 16px;max-width:460px}
 .month-heading h1{font:italic 600 clamp(25px,4vw,32px)/1.25 Fraunces,Georgia,serif;text-align:center;justify-self:center;margin:0;padding:3px 0;font-variation-settings: "SOFT" 100, "WONK" 0;} 
 .month-arrow,.month-arrow-placeholder{width:36px;height:36px;display:grid;place-items:center}
 .month-arrow{color:var(--gold);border-radius:50%;text-decoration:none;transition:background .2s,color .2s}
@@ -110,7 +110,7 @@ html[data-theme=dark] .archive-content:has(.archive-row) > h1{--title-gradient:l
 /* Archive navigation and breathing room for italic gradient glyphs */
 .archive-content > h1,.month-heading h1{padding:.12em .24em .18em;line-height:1.4;max-width:100%;overflow-wrap:normal}
 .month-heading h1{margin:0;justify-self:center}
-.monthly-actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:32px}
+.monthly-actions{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:22px}
 .monthly-actions .entry-archive-link{margin:0}
 .back-to-top{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;color:var(--muted);font-size:12px;text-decoration:none;border-radius:20px}
 .back-to-top:hover{color:var(--accent);background:var(--surface)}

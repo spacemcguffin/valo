@@ -1,5 +1,5 @@
 /* Shared diary content styling */
-.body blockquote{margin:24px 0;padding:14px 20px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}.body blockquote p:last-child{margin:0}
+.body blockquote{margin:16px 0 16px 12px;padding:7px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}.body blockquote p{margin:0 0 8px}.body blockquote p:last-child{margin:0}
 :is(#editor,#preview,.body) :is(p,div,h1,h2,h3,h4,blockquote,li)[align="left"] { text-align: left !important; }
 :is(#editor,#preview,.body) :is(p,div,h1,h2,h3,h4,blockquote,li)[align="center"] { text-align: center !important; }
 :is(#editor,#preview,.body) :is(p,div,h1,h2,h3,h4,blockquote,li)[align="right"] { text-align: right !important; }
