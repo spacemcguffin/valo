@@ -2,6 +2,17 @@
 <html lang="en" data-theme="dark">
  <head><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#19151f">
+  <script>
+  (() => {
+    const root = document.documentElement;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const sync = () => { meta.content = root.dataset.theme === 'light' ? '#faf5f8' : '#19151f'; };
+    try { root.dataset.theme = localStorage.getItem('blog-theme') === 'light' ? 'light' : 'dark'; } catch {}
+    sync();
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  })();
+  </script>
   <title>@@TITLE@@ · valo.lc</title>
 <link rel="canonical" href="@@URL@@"><meta property="og:title" content="@@TITLE@@"><meta property="og:url" content="@@URL@@"><meta property="og:type" content="article"><meta name="description" content="@@DESC@@"><meta property="og:description" content="@@DESC@@">
   <link rel="preconnect" href="https://fonts.googleapis.com">
