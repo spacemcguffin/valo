@@ -365,3 +365,5 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
   .mobile-wordmark{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:600;font-size:21px;line-height:1.35;padding:0 3px;background:var(--title-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
   .mobile-author{font-size:10px;line-height:1.4;color:var(--muted)}
 }
+
+.entry-number{color:var(--muted);font-size:10px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;flex:none}

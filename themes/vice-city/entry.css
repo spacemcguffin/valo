@@ -120,3 +120,5 @@ html:has(.monthly-actions){scroll-behavior:smooth}
 
 /* Complete archive heading matches monthly archive typography. */
 .archive-content > h1{font:italic 600 clamp(25px,4vw,32px)/1.4 Fraunces,Georgia,serif;text-align:center;margin:30px auto 28px;padding:.12em .24em .18em;max-width:100%;font-variation-settings: "SOFT" 100, "WONK" 0;} 
+
+.entry-number{color:var(--muted);font-size:10px;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto;flex:none}
