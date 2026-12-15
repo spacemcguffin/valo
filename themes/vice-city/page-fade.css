@@ -1,0 +1,10 @@
+/* Native cross-document transitions; unsupported browsers navigate normally. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 400ms ease both valo-fade-out; }
+::view-transition-new(root) { animation: 400ms ease both valo-fade-in; }
+@keyframes valo-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes valo-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
