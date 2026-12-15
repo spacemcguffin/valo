@@ -331,3 +331,27 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
 @media(max-width:560px){.body img[data-align="wrap-right"]{float:none;display:block;margin:12px auto;max-width:100%}}
 
 .body::after{content:"";display:block;clear:both}
+
+/* Compact mobile feed: header stays visible, filters scroll with entries. */
+@media (max-width: 700px) {
+  .main { overflow-y: auto; overflow-x: hidden; scroll-padding-top: 46px; scrollbar-width: thin; scrollbar-color: var(--surface-3) transparent; }
+  .main > header { position: sticky; top: 0; z-index: 1; height: 46px; padding: 0 10px; gap: 7px; background: var(--surface); }
+  header .menu { font-size: 20px; min-width: 34px; min-height: 40px; }
+  header #theme { width: 40px; height: 40px; }
+  header #theme svg { width: 21px; height: 21px; }
+  .feed-tools { flex: none; padding: 6px 10px; gap: 6px; font-size: 11px; }
+  .feed-tools select { font-size: 12px; padding: 5px 25px 5px 9px; min-height: 32px; background-position: right 7px center; }
+  .feed-tools .searchbox { flex: 1 1 130px; max-width: none; padding: 0 9px; gap: 6px; min-height: 34px; }
+  .feed-tools .searchbox input { font-size: 12px; padding: 6px 0; }
+  .feed-tools .searchbox svg { width: 15px; height: 15px; }
+  #feed { flex: none; overflow: visible; padding: 8px 0 20px; }
+  .post { grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 8px 10px 12px; }
+  .post img.avatar { width: 26px; height: 26px; }
+  .post .body { font-size: 14px; line-height: 1.65; }
+  .post .entry-heading { font-size: 20px; }
+  .entry-divider { margin: 10px 10px 8px; }
+  .pagination { gap: 5px; padding: 12px 8px; font-size: 12px; }
+  .pagination button { min-height: 32px; padding: 4px 9px; }
+  .pagination button.number { width: 32px; }
+  .page-info { margin-bottom: 8px; font-size: 11px; }
+}
