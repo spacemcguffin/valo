@@ -47,12 +47,7 @@ async function commitEntry(repo,branch,token,path,file,content,title){
  const ref=await api('/git/ref/heads/'+encodeURIComponent(branch));const parent=ref.object.sha;
  const head=await api('/git/commits/'+parent);
  if(editing){const current=await api('/contents/'+path+'?ref='+parent);if(current.sha!==editSha)throw Error('Entry changed since loading. Reload before editing.');}
- const ledgerFile=await api('/contents/entry-numbers.json?ref='+parent);
- const ledger=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(ledgerFile.content),c=>c.charCodeAt(0))));
- const id=path.slice(6,-3);
- if(!Object.hasOwn(ledger,id))ledger[id]=Math.max(0,...Object.values(ledger))+1;
- file=file.replace('\n---\n\n',`\nnumber: ${ledger[id]}\n---\n\n`);
- const tree=[{path:'entry-numbers.json',mode:'100644',type:'blob',content:JSON.stringify(ledger,null,2)+'\n'},{path,mode:'100644',type:'blob',content:file}];
+ const tree=[{path,mode:'100644',type:'blob',content:file}];
  for(const [url,data] of pending){if(!content.includes(url))continue;const blob=await api('/git/blobs','POST',{content:data.split(',')[1],encoding:'base64'});tree.push({path:url.slice(1),mode:'100644',type:'blob',sha:blob.sha});}
  const next=await api('/git/trees','POST',{base_tree:head.tree.sha,tree});const commit=await api('/git/commits','POST',{message:`Publish ${title}`,tree:next.sha,parents:[parent]});await api('/git/refs/heads/'+encodeURIComponent(branch),'PATCH',{sha:commit.sha,force:false});
 }

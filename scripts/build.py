@@ -29,19 +29,11 @@ for p in sorted((root / 'posts').glob('*.md'), reverse=True):
     content = bleach.clean(mistune.html(m[2]), tags=['p','h1','h2','h3','h4','strong','em','a','img','ul','ol','li','blockquote','pre','code','hr','br','u','del','s','strike'], attributes={'a':['href','title'],'img':image_attribute}, strip=True)
     slug = re.sub(r'-[0-9a-f]{8}$', '', re.sub(r'^\d{4}-\d{2}-\d{2}-', '', p.stem)) or 'post'
     posts.append(dict(id=p.stem, title=title, date=date, time=time, body=content, slug=slug, year=date[:4]))
-ledger_path = root / 'entry-numbers.json'
-ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else {}
-for p in sorted(posts, key=lambda p: (p['date'], p['time'], p['id'])):
-    if p['id'] not in ledger:
-        ledger[p['id']] = max(ledger.values(), default=0) + 1
-    p['number'] = str(ledger[p['id']]).zfill(3)
-    source = root / 'posts' / (p['id'] + '.md')
-    raw = source.read_text(encoding='utf-8')
-    head, body = raw[4:].split('\n---\n', 1)
-    updated = re.sub(r'^number:.*\n?', '', head, flags=re.M).rstrip() + '\nnumber: ' + str(ledger[p['id']])
-    result = '---\n' + updated + '\n---\n' + body
-    if result != raw: source.write_text(result, encoding='utf-8')
-ledger_path.write_text(json.dumps(ledger, indent=2)+'\n', encoding='utf-8')
+# Derive display numbers from the currently published chronological sequence.
+for number, p in enumerate(sorted(posts, key=lambda p: (p['date'], p['time'], p['id'])), 1):
+    p['number'] = str(number).zfill(3)
+# Retire the obsolete numbering register; permalink reservations remain intact.
+(root / 'entry-numbers.json').unlink(missing_ok=True)
 posts.sort(key=lambda p: (p['date'], p['time'], p['id']), reverse=True)
 # Keep assigned URLs stable when new entries share a title.
 manifest = root / 'permalinks.json'
