@@ -30,7 +30,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - run: |
           mkdir -p /tmp/site
-          cp -r index.html 404.html CNAME .nojekyll favicon.ico admin archive data themes scripts rss.xml /tmp/site/
+          cp -r index.html 404.html CNAME .nojekyll favicon.ico admin archive data themes scripts includes rss.xml /tmp/site/
           if [ -d images ]; then cp -r images /tmp/site/; fi
           rm /tmp/site/scripts/build.py
       - uses: actions/upload-pages-artifact@v3
