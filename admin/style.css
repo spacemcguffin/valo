@@ -55,3 +55,21 @@ details{padding:9px 13px;margin-bottom:18px;border-radius:10px;font-size:13px}de
 footer{gap:5px;padding:12px 0;align-items:center}footer button:not(.primary){font-size:12px;border-color:var(--line);padding:7px 10px}#publish{border-radius:999px;font-weight:600;padding:9px 23px}#delete{color:var(--brand)}#status{font-size:13px;margin:4px 0;overflow-wrap:anywhere}
 .focus-mode .timestamp-fields{display:none}.focus-mode .workspace{margin-top:0}
 @media(max-width:600px){main{padding:12px 12px 28px}header{gap:8px;padding-bottom:10px}header a.studio-brand:first-child{font-size:23px}header span{font-size:9px}header a[href="/"]:not(.studio-brand){font-size:11px}.workspace{margin-top:16px}.writing-heading{gap:8px}.writing-heading .new{font-size:11px;padding:5px 9px}.writing>p{font-size:12px;margin-bottom:12px}details{margin-bottom:12px}.timestamp-fields{gap:8px;margin-bottom:12px}#toolbar{padding:5px;gap:1px}#toolbar button{padding:7px 6px;min-width:29px}#toolbar button:nth-child(n){margin-right:0;border-right-color:transparent}#editor,#markdown,#preview{padding:16px;min-height:48vh;font-size:16px}footer{gap:6px}#count{flex-basis:100%}#publish{margin-left:auto}}
+
+/* Match the public diary masthead and theme control. */
+:root{--title-gradient:linear-gradient(100deg,#bd623e,#c45b69 30%,#ad477e 62%,#80385f)}
+html[data-theme=dark]{--title-gradient:linear-gradient(110deg,#f4ad8b,#f49aa9 55%,#efa2c6)}
+header a.studio-brand:first-child,.writing h1{background:var(--title-gradient);background-clip:text;-webkit-background-clip:text;color:transparent;padding-inline:2px;font-variation-settings:"SOFT" 100,"WONK" 0}
+header a.studio-brand:first-child{font-size:32px;line-height:1.25}
+.writing h1{font-size:clamp(21px,3vw,27px);font-style:italic;line-height:1.35}
+header a.view-blog{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--paper);font-weight:600;white-space:nowrap;transition:background .2s,border-color .2s}
+header a.view-blog:hover{background:var(--bg);border-color:var(--brand)}
+#theme{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:none;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;color:var(--gold);transition:background .2s}
+#theme:hover{background:var(--paper)}
+#theme svg{position:absolute;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.75,.25,1),opacity .25s;pointer-events:none}
+#theme .sun{opacity:1;transform:rotate(0) scale(1);color:var(--gold)}
+#theme .moon{opacity:0;transform:rotate(-90deg) scale(.35);color:var(--brand)}
+html[data-theme=dark] #theme .sun{opacity:0;transform:rotate(90deg) scale(.35)}
+html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
+@media(prefers-reduced-motion:reduce){#theme svg{transition:none}}
+@media(max-width:600px){header a.studio-brand:first-child{font-size:25px}header a.view-blog{padding:5px 10px}#theme{width:36px;height:36px}#theme svg{width:21px;height:21px}}
