@@ -355,3 +355,13 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
   .pagination button.number { width: 32px; }
   .page-info { margin-bottom: 8px; font-size: 11px; }
 }
+
+/* Compact mobile identity; desktop profile remains unchanged. */
+.mobile-brand{display:none}
+@media(max-width:700px){
+  .main > header .meta{display:block;flex:none;white-space:nowrap;font-size:11px;padding-left:7px;line-height:1.2}
+  .main > header h1{min-width:0}
+  .mobile-brand{display:flex;flex:none;flex-direction:column;align-items:center;gap:0;padding:7px 12px 8px;border-bottom:1px solid var(--line)}
+  .mobile-wordmark{font-family:"Fraunces",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-style:italic;font-weight:600;font-size:21px;line-height:1.35;padding:0 3px;background:var(--title-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+  .mobile-author{font-size:10px;line-height:1.4;color:var(--muted)}
+}
