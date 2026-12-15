@@ -67,7 +67,7 @@ for i, p in enumerate(posts):
     if p['time']:
         stamp += ' · ' + datetime.strptime(p['time'], '%H:%M').strftime('%I:%M%p').lstrip('0').lower()
     desc = ' '.join(bleach.clean(p['body'], tags=[], strip=True).split())[:180]
-    values = dict(TITLE=escape(p['title']), URL='https://valo.lc'+escape(p['url']), DESC=escape(html.unescape(desc)), DATE=escape(stamp), BODY=p['body'], MONTH="/archive/"+p["date"][:7].replace("-","/")+"/", ID=escape(p["id"]), PREV=adjacent(posts[i+1] if i+1<len(posts) else None,'prev'), NEXT=adjacent(posts[i-1] if i else None,'next'))
+    values = dict(TITLE=escape(p['title']), URL='https://valo.lc'+escape(p['url']), DESC=escape(html.unescape(desc)), DATE=escape(stamp), BODY=p['body'], MONTHLABEL=escape(day.strftime("%B %Y")), MONTH="/archive/"+p["date"][:7].replace("-","/")+"/", ID=escape(p["id"]), PREV=adjacent(posts[i+1] if i+1<len(posts) else None,'prev'), NEXT=adjacent(posts[i-1] if i else None,'next'))
     target = root / urls[p['id']] / 'index.html'
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(re.sub(r'@@([A-Z]+)@@', lambda m: values[m[1]], template), encoding='utf-8')
