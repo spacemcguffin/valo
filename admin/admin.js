@@ -41,25 +41,37 @@ function update(){if(!editing)try{localStorage.setItem('valo-draft',JSON.stringi
 for(const id of ['editor','markdown','title','date','time','repo','branch'])$(id).addEventListener('input',update);
 const alignmentCommands={justifyLeft:'left',justifyCenter:'center',justifyRight:'right',justifyFull:'justify'};
 let alignmentRange=null;
-document.addEventListener('selectionchange',()=>{const sel=getSelection();if(sel.rangeCount&&ed.contains(sel.anchorNode)&&ed.contains(sel.focusNode))alignmentRange=sel.getRangeAt(0).cloneRange();});
+const validEditorRange=r=>r&&ed.contains(r.startContainer)&&ed.contains(r.endContainer);
+function rememberSelection(){const sel=getSelection();if(sel.rangeCount&&validEditorRange(sel.getRangeAt(0)))alignmentRange=sel.getRangeAt(0).cloneRange();}
+document.addEventListener('selectionchange',rememberSelection);
+ed.addEventListener('keyup',rememberSelection);
+ed.addEventListener('pointerup',rememberSelection);
 function applyTextAlignment(value){
  const sel=getSelection();
- const valid=r=>r&&ed.contains(r.startContainer)&&ed.contains(r.endContainer);
- const range=valid(alignmentRange)?alignmentRange.cloneRange():sel.rangeCount&&valid(sel.getRangeAt(0))?sel.getRangeAt(0).cloneRange():null;
- if(!range)return;
+ let range=sel.rangeCount&&validEditorRange(sel.getRangeAt(0))?sel.getRangeAt(0).cloneRange():validEditorRange(alignmentRange)?alignmentRange.cloneRange():null;
+ if(!range){ed.focus();range=document.createRange();range.selectNodeContents(ed);range.collapse(false);}
+ const selector='p,div,h1,h2,h3,h4,blockquote,li';
+ // Resolve the selected nodes before moving any bare text into paragraphs.
  const start=range.startContainer,end=range.endContainer,so=range.startOffset,eo=range.endOffset;
- const children=[...ed.childNodes];let wrapper=null;
- for(const n of children){if(n.nodeType===1&&/^(P|DIV|H[1-6]|BLOCKQUOTE|UL|OL|PRE|HR|TABLE)$/.test(n.tagName)){wrapper=null;continue;}if(!wrapper){wrapper=document.createElement('p');ed.insertBefore(wrapper,n);}wrapper.append(n);}
- if(!ed.firstChild){const p=document.createElement('p');p.append(document.createElement('br'));ed.append(p);}
- function point(n,o){if(n!==ed)return [n,o];const next=children[o];if(next&&ed.contains(next)){const r=document.createRange();r.setStartBefore(next);return [r.startContainer,r.startOffset];}return [ed,ed.childNodes.length];}
- const [sn,ss]=point(start,so),[en,es]=point(end,eo);range.setStart(sn,ss);range.setEnd(en,es);
- const selector='p,div,h1,h2,h3,h4,blockquote,li';let blocks;
- if(range.collapsed){const n=(range.startContainer.nodeType===1?range.startContainer:range.startContainer.parentElement)?.closest(selector);blocks=n&&n!==ed&&ed.contains(n)?[n]:[ed.children[Math.min(range.startOffset,ed.children.length-1)]].filter(Boolean);}
- else {blocks=[...ed.querySelectorAll(selector)].filter(n=>range.intersectsNode(n));blocks=blocks.filter(n=>!blocks.some(other=>other!==n&&n.contains(other)));}
- for(const n of blocks){if(n.matches(selector)){n.setAttribute('align',value);n.style.removeProperty('text-align');}}
+ const children=[...ed.childNodes];
+ const targets=new Set();let wrapper=null;
+ for(const n of children){
+  const selected=range.collapsed?(n===start||n.contains(start)||(start===ed&&n===children[Math.min(so,children.length-1)])):range.intersectsNode(n);
+  if(n.nodeType===1&&/^(P|DIV|H[1-6]|BLOCKQUOTE|UL|OL|PRE|HR|TABLE)$/.test(n.tagName)){wrapper=null;continue;}
+  if(!wrapper){wrapper=document.createElement('p');ed.insertBefore(wrapper,n);}
+  wrapper.append(n);if(selected)targets.add(wrapper);
+ }
+ if(!ed.firstChild){const p=document.createElement('p');p.append(document.createElement('br'));ed.append(p);targets.add(p);}
+ function point(n,o){if(n!==ed&&ed.contains(n))return [n,o];const next=children[o];if(next&&ed.contains(next)){const r=document.createRange();r.setStartBefore(next);return [r.startContainer,r.startOffset];}return [ed,ed.childNodes.length];}
+ const [sn,ss]=point(start,so),[en,es]=point(end,eo);range=document.createRange();range.setStart(sn,ss);range.setEnd(en,es);
+ if(range.collapsed){const node=range.startContainer;const block=(node.nodeType===1?node:node.parentElement)?.closest(selector);if(block&&block!==ed&&ed.contains(block))targets.add(block);else if(!targets.size){const child=ed.children[Math.min(range.startOffset,ed.children.length-1)];if(child?.matches(selector))targets.add(child);}}
+ else {const blocks=[...ed.querySelectorAll(selector)].filter(n=>range.intersectsNode(n));for(const n of blocks)if(!blocks.some(other=>other!==n&&n.contains(other)))targets.add(n);}
+ for(const n of targets){n.setAttribute('align',value);n.style.removeProperty('text-align');}
  ed.focus();sel.removeAllRanges();sel.addRange(range);alignmentRange=range.cloneRange();
+ for(const button of $('toolbar').querySelectorAll('[data-cmd]'))if(alignmentCommands[button.dataset.cmd])button.setAttribute('aria-pressed',String(alignmentCommands[button.dataset.cmd]===value));
 }
-$('toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button')){const sel=getSelection();if(sel.rangeCount&&ed.contains(sel.anchorNode)&&ed.contains(sel.focusNode))alignmentRange=sel.getRangeAt(0).cloneRange();e.preventDefault();}});
+$('toolbar').addEventListener('pointerdown',e=>{if(e.target.closest('button')){rememberSelection();e.preventDefault();}});
+$('toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault();});
 $('toolbar').addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(!b||mode!=='rich'||showing)return;if(alignmentCommands[b.dataset.cmd])applyTextAlignment(alignmentCommands[b.dataset.cmd]);else{ed.focus();document.execCommand(b.dataset.cmd,false,b.dataset.val||null);}update();});
 for(const [id,cmd] of [['link','createLink'],['image','insertImage']])$(id).onclick=()=>{const url=prompt('HTTPS URL');if(url&&/^https:\/\//i.test(url)){ed.focus();document.execCommand(cmd,false,url);update()}};
 ed.addEventListener('paste',e=>{const images=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/'));if(images.length){e.preventDefault();addImages(images);return;}e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));update()});
