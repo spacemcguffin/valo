@@ -2,6 +2,12 @@ const $=id=>document.getElementById(id), ed=$('editor'), md=$('markdown'), previ
 const td=new TurndownService({headingStyle:'atx',bulletListMarker:'-'});let mode='rich',showing=false;
 td.addRule('extraFormatting',{filter:['u','s','strike','del'],replacement:(content,node)=>{const tag=node.nodeName==='U'?'u':'del';return `<${tag}>${content}</${tag}>`}});
 const clean=s=>DOMPurify.sanitize(s);const render=s=>{const t=document.createElement('template');t.innerHTML=clean(marked.parse(s));for(const img of t.content.querySelectorAll('img')){const path=img.getAttribute('src');if(pending.has(path)){img.dataset.path=path;img.src=pending.get(path)}}return t.innerHTML};td.addRule('pendingImage',{filter:n=>n.nodeName==='IMG'&&n.hasAttribute('data-path'),replacement:(_,n)=>`![${n.alt}](${n.getAttribute('data-path')})`});const body=()=>mode==='rich'?td.turndown(ed.innerHTML):md.value;
+const escapeAttr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+td.addRule('sizedImage',{filter:n=>n.nodeName==='IMG'&&(n.hasAttribute('data-width')||n.hasAttribute('data-align')),replacement:(_,n)=>{
+ const src=n.getAttribute('data-path')||n.getAttribute('src')||'';
+ const w=n.getAttribute('data-width'), a=n.getAttribute('data-align');
+ return `<img src="${escapeAttr(src)}" alt="${escapeAttr(n.alt)}"${n.title?' title="'+escapeAttr(n.title)+'"':''}${/^(?:[1-9]0|[1-9]5|100)$/.test(w)?' data-width="'+w+'"':''}${['left','center','right','wrap-left','wrap-right'].includes(a)?' data-align="'+a+'"':''}>`;
+}});
 const pending=new Map();
 const editing=new URLSearchParams(location.search).get('edit');let editSha='';function resetTimestamp(){const now=new Date();
 const pad=n=>String(n).padStart(2,'0');
@@ -59,3 +65,17 @@ $('sidebar').querySelector('.new').addEventListener('click', e => {
   $('files').value=''; mode='rich'; showing=false; resetTimestamp();
   layout(); update(); $('status').textContent='New entry ready.'; $('title').focus();
 });
+
+// Image controls live outside the editable document, so they never enter Markdown.
+const imageTools=document.createElement('div'); imageTools.className='image-tools'; imageTools.hidden=true;
+imageTools.innerHTML='<span>Image size</span><button type="button" data-size="25">25%</button><button type="button" data-size="50">50%</button><button type="button" data-size="75">75%</button><button type="button" data-size="100">100%</button><input type="range" min="10" max="100" step="5" value="100" aria-label="Image width"><output>100%</output><select aria-label="Image alignment"><option value="center">Centre</option><option value="left">Left</option><option value="right">Right</option><option value="wrap-left">Wrap left</option><option value="wrap-right">Wrap right</option></select><button type="button" data-reset>Reset</button><button type="button" data-remove>Remove</button>';
+ed.before(imageTools); let selectedImage=null;
+const sizeControl=imageTools.querySelector('input'), alignControl=imageTools.querySelector('select'), sizeOutput=imageTools.querySelector('output');
+function clearImageSelection(){selectedImage=null;imageTools.hidden=true;}
+function selectImage(img){selectedImage=img;imageTools.hidden=false;sizeControl.value=img.dataset.width||100;sizeOutput.value=sizeControl.value+'%';alignControl.value=img.dataset.align||'center';}
+function resizeImage(w){if(!selectedImage||!ed.contains(selectedImage))return;selectedImage.dataset.width=String(w);sizeControl.value=w;sizeOutput.value=w+'%';update();}
+ed.addEventListener('click',e=>{if(e.target.tagName==='IMG')selectImage(e.target);else clearImageSelection()});
+imageTools.addEventListener('click',e=>{if(!selectedImage||!ed.contains(selectedImage))return;const b=e.target.closest('button');if(!b)return;if(b.dataset.size)resizeImage(b.dataset.size);else if(b.hasAttribute('data-reset')){delete selectedImage.dataset.width;delete selectedImage.dataset.align;selectImage(selectedImage);update()}else if(b.hasAttribute('data-remove')){selectedImage.remove();clearImageSelection();update()}});
+sizeControl.addEventListener('input',()=>resizeImage(sizeControl.value));alignControl.addEventListener('change',()=>{if(selectedImage&&ed.contains(selectedImage)){selectedImage.dataset.align=alignControl.value;update()}});
+for(const id of ['mode','view','publish'])$(id).addEventListener('click',clearImageSelection);$('sidebar').querySelector('.new').addEventListener('click',clearImageSelection);
+new MutationObserver(()=>{if(selectedImage&&!ed.contains(selectedImage))clearImageSelection()}).observe(ed,{childList:true,subtree:true});

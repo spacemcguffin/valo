@@ -6,6 +6,15 @@ import mistune, bleach
 
 root = Path(__file__).resolve().parent.parent
 escape = html.escape
+def image_attribute(tag, name, value):
+    if name in ('src', 'alt', 'title'):
+        return True
+    if name == 'data-width':
+        return bool(re.fullmatch(r'(?:[1-9]0|[1-9]5|100)', value))
+    if name == 'data-align':
+        return value in ('left', 'center', 'right', 'wrap-left', 'wrap-right')
+    return False
+
 posts = []
 for p in sorted((root / 'posts').glob('*.md'), reverse=True):
     m = re.match(r'^---\n(.*?)\n---\n(.*)$', p.read_text(encoding='utf-8'), re.S)
@@ -17,7 +26,7 @@ for p in sorted((root / 'posts').glob('*.md'), reverse=True):
     time = meta.get('time', '').strip().strip('"\'')
     if not re.fullmatch(r'(?:[01]\d|2[0-3]):[0-5]\d', time):
         time = ''
-    content = bleach.clean(mistune.html(m[2]), tags=['p','h1','h2','h3','h4','strong','em','a','img','ul','ol','li','blockquote','pre','code','hr','br','u','del','s','strike'], attributes={'a':['href','title'],'img':['src','alt','title']}, strip=True)
+    content = bleach.clean(mistune.html(m[2]), tags=['p','h1','h2','h3','h4','strong','em','a','img','ul','ol','li','blockquote','pre','code','hr','br','u','del','s','strike'], attributes={'a':['href','title'],'img':image_attribute}, strip=True)
     slug = re.sub(r'-[0-9a-f]{8}$', '', re.sub(r'^\d{4}-\d{2}-\d{2}-', '', p.stem)) or 'post'
     posts.append(dict(id=p.stem, title=title, date=date, time=time, body=content, slug=slug, year=date[:4]))
 posts.sort(key=lambda p: (p['date'], p['time'], p['id']), reverse=True)
