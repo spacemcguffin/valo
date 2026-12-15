@@ -2,6 +2,7 @@
 title: "The awkward first entry"
 date: 2026-12-15
 time: "01:23"
+number: 1
 ---
 
 Hello, internet.
