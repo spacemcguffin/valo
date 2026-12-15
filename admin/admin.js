@@ -8,6 +8,19 @@ td.addRule('sizedImage',{filter:n=>n.nodeName==='IMG'&&(n.hasAttribute('data-wid
  const w=n.getAttribute('data-width'), a=n.getAttribute('data-align');
  return `<img src="${escapeAttr(src)}" alt="${escapeAttr(n.alt)}"${n.title?' title="'+escapeAttr(n.title)+'"':''}${/^(?:[1-9]0|[1-9]5|100)$/.test(w)?' data-width="'+w+'"':''}${['left','center','right','wrap-left','wrap-right'].includes(a)?' data-align="'+a+'"':''}>`;
 }});
+// Keep aligned blocks as safe HTML, including inline formatting and pending image paths.
+const textAlignments=['left','center','right','justify'];
+const blockTags=['P','DIV','H1','H2','H3','H4','BLOCKQUOTE','LI'];
+function blockAlignment(n){return n.style.textAlign||n.getAttribute('align')||'';}
+td.addRule('alignedBlock',{filter:n=>blockTags.includes(n.nodeName)&&textAlignments.includes(blockAlignment(n)),replacement:(_,n)=>{
+ const copy=n.cloneNode(true);
+ for(const el of [copy,...copy.querySelectorAll('*')]){
+  if(blockTags.includes(el.nodeName)&&textAlignments.includes(blockAlignment(el)))el.setAttribute('align',blockAlignment(el));
+  el.removeAttribute('style');
+  if(el.nodeName==='IMG'&&el.hasAttribute('data-path')){el.setAttribute('src',el.getAttribute('data-path'));el.removeAttribute('data-path');}
+ }
+ return '\n\n'+clean(copy.outerHTML).replace(/\n/g,' ')+'\n\n';
+}});
 const pending=new Map();
 const editing=new URLSearchParams(location.search).get('edit');let editSha='';function resetTimestamp(){const now=new Date();
 const pad=n=>String(n).padStart(2,'0');
@@ -26,7 +39,7 @@ $('forget-token').onclick=()=>forgetToken();
 function save(){try{localStorage.setItem('admin-draft',JSON.stringify({repo:$('repo').value,branch:$('branch').value}));return true}catch(e){$('status').textContent='Local storage unavailable.';return false}}
 function update(){if(!editing)try{localStorage.setItem('valo-draft',JSON.stringify({title:$('title').value,date:$('date').value,time:$('time').value,body:body(),images:[...pending]}))}catch{$('status').textContent='Draft could not be saved locally (storage may be full). Keep this tab open.';} const words=(body().replace(/<[^>]*>/g,'').trim().match(/\S+/g)||[]).length;$('count').textContent=words+' words · '+(words?Math.ceil(words/220):0)+' min read';save();if(showing)preview.innerHTML=render(body()) }
 for(const id of ['editor','markdown','title','date','time','repo','branch'])$(id).addEventListener('input',update);
-$('toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});$('toolbar').addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b){ed.focus();document.execCommand(b.dataset.cmd,false,b.dataset.val||null);update()}});
+$('toolbar').addEventListener('mousedown',e=>{if(e.target.closest('button'))e.preventDefault()});$('toolbar').addEventListener('click',e=>{const b=e.target.closest('[data-cmd]');if(b){if(mode!=='rich'||showing)return;ed.focus();document.execCommand(b.dataset.cmd,false,b.dataset.val||null);update()}});
 for(const [id,cmd] of [['link','createLink'],['image','insertImage']])$(id).onclick=()=>{const url=prompt('HTTPS URL');if(url&&/^https:\/\//i.test(url)){ed.focus();document.execCommand(cmd,false,url);update()}};
 ed.addEventListener('paste',e=>{const images=[...e.clipboardData.files].filter(f=>f.type.startsWith('image/'));if(images.length){e.preventDefault();addImages(images);return;}e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));update()});
 function layout(){ed.hidden=showing||mode!=='rich';md.hidden=showing||mode!=='md';preview.hidden=!showing;$('toolbar').hidden=showing||mode!=='rich';$('mode').textContent=mode==='rich'?'Markdown':'Rich text';$('view').textContent=showing?'Write':'Preview';if(showing)preview.innerHTML=render(body())}
