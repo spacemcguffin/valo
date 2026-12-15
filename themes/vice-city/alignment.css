@@ -1,5 +1,5 @@
-:is(p,div,h1,h2,h3,h4,blockquote,li)[align="left"] { text-align: left; }
-:is(p,div,h1,h2,h3,h4,blockquote,li)[align="center"] { text-align: center; }
-:is(p,div,h1,h2,h3,h4,blockquote,li)[align="right"] { text-align: right; }
-:is(p,div,h1,h2,h3,h4,blockquote,li)[align="justify"] { text-align: justify; }
+:is(#editor,#preview,.body) :is(p,div,h1,h2,h3,h4,blockquote,li)[align="left"] { text-align: left !important; }
+:is(#editor,#preview,.body) :is(p,div,h1,h2,h3,h4,blockquote,li)[align="center"] { text-align: center !important; }
+:is(#editor,#preview,.body) :is(p,div,h1,h2,h3,h4,blockquote,li)[align="right"] { text-align: right !important; }
+:is(#editor,#preview,.body) :is(p,div,h1,h2,h3,h4,blockquote,li)[align="justify"] { text-align: justify !important; }
 #toolbar button svg { vertical-align: middle; }
