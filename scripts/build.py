@@ -126,11 +126,7 @@ for i,m in enumerate(months):
     days=defaultdict(list)
     for p in reversed(groups[m]): days[p['date']].append(p)
     body=''.join(f'<section id="day-{d[-2:]}"><h2>{Date.fromisoformat(d).strftime("%d %B").lstrip("0")}</h2>'+''.join(f'<div class="archive-row"><time>{escape(display_time(p["time"]))}</time>{link(p["url"],p["title"])}</div>' for p in ps)+'</section>' for d,ps in days.items())
-    previous = adjacent(dict(url=monthurl(months[i+1]), title=monthname(months[i+1])) if i+1<len(months) else None, 'prev', 'month')
-    following = adjacent(dict(url=monthurl(months[i-1]), title=monthname(months[i-1])) if i else None, 'next', 'month')
-    if previous or following:
-        body += '<nav class="neighbors archive-neighbors" aria-label="Adjacent months">'+previous+following+'</nav>'
-    body += '<p class="archive-all">'+link('/archive/','All months')+'</p>'
+    body += '<nav class="monthly-actions" aria-label="Archive navigation"><div class="entry-archive-link"><a class="neighbor" href="/archive/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg><strong>All Months</strong></a></div><a class="back-to-top" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>Back to top</a></nav>'
     heading='<div class="month-heading">'+month_arrow(months[i+1] if i+1<len(months) else None,"prev")+f'<h1>{escape(monthname(m))}</h1>'+month_arrow(months[i-1] if i else None,"next")+'</div>'
     page(monthurl(m),monthname(m),body,heading)
 for path in set(old)-set(new): (root/path).unlink(missing_ok=True)

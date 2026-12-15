@@ -107,3 +107,14 @@ html[data-theme=dark] .archive-content:has(.archive-row) > h1{--title-gradient:l
 .month-arrow:hover{background:var(--surface-2);color:var(--accent)}
 .month-arrow svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:600px){.archive-content .month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.month-heading{gap:5px}}
+
+/* Archive navigation and breathing room for italic gradient glyphs */
+.archive-content > h1,.month-heading h1{padding:.12em .24em .18em;line-height:1.4;max-width:100%;overflow-wrap:normal}
+.month-heading h1{margin:0;justify-self:center}
+.monthly-actions{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:32px}
+.monthly-actions .entry-archive-link{margin:0}
+.back-to-top{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;color:var(--muted);font-size:12px;text-decoration:none;border-radius:20px}
+.back-to-top:hover{color:var(--accent);background:var(--surface)}
+.back-to-top svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html:has(.monthly-actions){scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html:has(.monthly-actions){scroll-behavior:auto}}
