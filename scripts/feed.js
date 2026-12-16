@@ -13,7 +13,7 @@ let order='newest', page=1, selected='all', selectedMonth='all', activeId='';
 const make=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
 const viewSelect=$('#view-mode'), randomButton=$('#random-entry');
 let viewMode='full';
-try { const saved=localStorage.getItem('valo-feed-view'); if(['full','preview','compact'].includes(saved))viewMode=saved; } catch {}
+try { const saved=localStorage.getItem('valo-feed-view'); if(['full','preview'].includes(saved))viewMode=saved; } catch {}
 viewSelect.value=viewMode;
 const overrides=new Map();
 function configureEntry(post,p){
