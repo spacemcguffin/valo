@@ -397,17 +397,34 @@ html[data-theme=dark] #theme .moon{opacity:1;transform:rotate(0) scale(1)}
   .app > aside { grid-column: 2; grid-row: 1; border-right: 0; border-left: 1px solid var(--line); }
 }
 
-/* Desktop masthead; mobile drawer unchanged. */
+/* Unified desktop masthead and feed toolbar. Mobile keeps its compact drawer layout. */
 .desktop-brand{display:none}
 @media (width > 700px) {
-.app{grid-template-rows:76px minmax(0,1fr)}
-.app > .main,.app > aside{grid-row:2}
-.desktop-brand{grid-column:1 / -1;grid-row:1;display:flex;align-items:center;gap:20px;padding:0 24px;background:var(--page);border-bottom:2px solid transparent;border-image:linear-gradient(100deg,#c46a99,#efa2c6,#f7c85c) 1;min-width:0}
-.brand-identity{display:flex;align-items:center;gap:12px;flex:none}
-.brand-identity img{border-radius:50%;object-fit:cover;border:1px solid var(--line)}
-.brand-wordmark{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:36px;font-style:italic;font-weight:600;line-height:1.25;letter-spacing:-.025em;padding-inline:2px;background:var(--title-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
-.brand-description{display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:12px;line-height:1.4}
-.brand-description span:first-child{color:var(--gold);font-weight:500;font-size:11px}
-aside > .banner,aside > .profile{display:none}
-aside > .nav{padding-top:10px}
+ .app{grid-template-columns: minmax(0,1fr) 330px;grid-template-rows:72px 52px minmax(0,1fr);position:relative}
+ .app > .main{display:contents}
+ .app > aside{grid-column:2;grid-row:2 / 4;border-left:1px solid var(--line);border-right:0}
+ .desktop-brand{grid-column:1 / -1;grid-row:1;display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--page);border-bottom:2px solid transparent;border-image:linear-gradient(100deg,#c46a99,#efa2c6,#f7c85c) 1;min-width:0}
+ .brand-identity{display:flex;align-items:center;gap:10px;flex:none}
+ .brand-identity img{border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+ .brand-wordmark{font-family:Fraunces,Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 0;font-size:34px;font-style:italic;font-weight:600;line-height:1.25;letter-spacing:-.025em;padding-inline:2px;background:var(--title-gradient);background-clip:text;-webkit-background-clip:text;color:transparent}
+ .brand-description{display:flex;flex-direction:column;gap:2px;border-left:1px solid var(--line);padding-left:16px;color:var(--muted);font-size:12px;line-height:1.4}
+ .brand-description span:first-child{color:var(--gold);font-weight:500;font-size:11px}
+ .main > header{grid-column:1;grid-row:2;min-width:0;height:52px;box-shadow:none;padding:0 24px;gap:10px}
+ .main > header h1{overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .main > header .meta{white-space:nowrap}
+ .main > header #theme{position:absolute;right:18px;top:15px;z-index:1}
+ .feed-tools{grid-column:1;grid-row:2;justify-self:end;align-self:center;z-index:1;padding:0 24px 0 8px;border:0;gap:8px;background:var(--surface);flex-wrap:nowrap}
+ .feed-tools .searchbox{position:absolute;right:72px;top:17px;width:260px;max-width:30vw;min-height:36px;margin:0}
+ #feed{grid-column:1;grid-row:3;min-height:0}
+ aside > .banner,aside > .profile{display:none}
+ aside > .nav{padding-top:10px}
 }
+ .top-tools{display:contents}
+@media (width > 700px){
+ .app{grid-template-rows:72px auto minmax(0,1fr)}
+ .top-tools{display:flex;flex-wrap:wrap;align-items:center;grid-column:1;grid-row:2;border-bottom:1px solid var(--line);background:var(--surface);padding:0 18px;gap:0 12px;min-width:0}
+ .top-tools > header{flex:1 1 190px;padding:0 6px;border:0;min-width:0}
+ .top-tools > .feed-tools{flex:0 1 auto;justify-self:auto;align-self:center;padding:6px;flex-wrap:wrap;min-width:0}
+ .top-tools > .feed-tools label:not(.searchbox){white-space:nowrap}
+}
+@media (max-width:700px){.top-tools > header{position:sticky;top:0;z-index:1;height:46px;padding:0 10px;gap:7px;background:var(--surface)}}
